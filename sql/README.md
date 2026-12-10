@@ -2,15 +2,18 @@
 
 This companion loads the **same fully synthetic Excel workbooks used by the public Power BI project**, lands them in raw SQLite tables, standardizes them in staging views, and builds decision-facing marts. It does **not** imply that SQL was part of the original production workflow and does not reproduce private data or operational totals.
 
-[View the executed result snapshot](RESULTS.md)
+The [reconciliation results](RESULTS.md#pipeline-reconciliation) show that 48 synthetic reservations yielded 48 matched booking fact rows.
 
 [Review the SQL data dictionary](DATA_DICTIONARY.md)
 
-[QA control register, test coverage and verification record](../docs/qa.md)\n\n[End-to-end BI pipeline and refresh boundary](../docs/end-to-end-bi-pipeline.md)
+[QA control register, test coverage and verification record](../docs/qa.md)
+
+[End-to-end BI pipeline and refresh boundary](../docs/end-to-end-bi-pipeline.md)
 
 ## What this demonstrates
 
-- source-to-mart lineage: Excel → `raw_*` → `stg_*` → star schema → KPI views\n- a reservation-grain star schema: `dim_customer`, `dim_hotel`, `dim_date`, `fct_booking`
+- source-to-mart lineage: Excel → `raw_*` → `stg_*` → star schema → KPI views
+- a reservation-grain star schema: `dim_customer`, `dim_hotel`, `dim_date`, `fct_booking`
 - fixed-window 2026 customer lifecycle segmentation with `CASE`
 - customer value and recency calculations
 - joins at an explicit customer/reservation/hotel grain
