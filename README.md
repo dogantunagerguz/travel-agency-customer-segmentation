@@ -2,16 +2,17 @@
 
 **Business question:** Who are our loyal customers, when do they book, and which hotels are relevant to the next sales conversation?
 
+The sales teams at two travel-agency branches use these Power BI reports to review booking histories and narrow hotel suggestions before a call. The reports cover about 4,500 customer records and are refreshed manually from private monthly exports. [Sales workflow](docs/decision-workflow.md#how-staff-use-it)
+
+| Skill and setting | Applied example |
+|---|---|
+| Power Query and DAX · agency reports | Standardised variant hotel names for matching in Power Query and grouped customers into five lifecycle segments with DAX. [Hotel matching](docs/story.md#what-i-built) · [DAX rules](docs/dashboard.md#how-the-segmentation-is-defined) |
+| Python · agency data preparation | Combined monthly exports and recovered the booking month from filenames to estimate booking lead time. [Export script](src/merger.py) · [LocationIQ hotel mapping](src/geocode.py) |
+| SQL / SQLite · synthetic demo | Modelled bookings with customer, hotel and date dimensions. The joins preserved all 48 synthetic reservations as 48 matched booking fact rows. [Star schema](docs/end-to-end-bi-pipeline.md#star-schema-grain) · [Executed reconciliation](sql/RESULTS.md#pipeline-reconciliation) |
+
 ![Dashboard](assets/dashboard.png)
 
-*Earlier Power BI export. The current model uses the shorter **Customers** KPI caption; [see the current model notes](docs/dashboard.md#insights).*
-
-I started with the team's difficulty identifying loyal customers. I changed the export routine to recover booking-month information, resolved hotel-name and join-grain problems, and added lifecycle, lead-time and location views. Staff can use past booking patterns to narrow hotel suggestions across two travel-agency branches.
-
-**Operational use:** Prepare the monthly exports, refresh the report manually, and review the customer profile and hotel history before a sales conversation.
-
-**Tools:** Power BI · DAX · Power Query · SQL / SQLite (public companion) · Python · LocationIQ<br>
-**Status:** In operational use; manually refreshed; source data remains private.
+*Earlier Power BI export. The current model uses the shorter **Customers** KPI caption. [See the current model notes](docs/dashboard.md#insights).*
 
 [Decision workflow and evidence](docs/decision-workflow.md) · [End-to-end BI pipeline](docs/end-to-end-bi-pipeline.md) · [▶ Run the public demo](#run-the-public-demo) · [SQL companion](sql/) · [QA & validation](#qa--validation) · [Full story](docs/story.md)
 
@@ -38,7 +39,7 @@ The sample uses a fixed **2026 reference year**, invented identities, and matchi
 
 ## SQL evidence
 
-The [SQL companion README](sql/README.md) explains the runnable Excel → raw → staging → star schema → KPI pipeline. The star layer contains `dim_customer`, `dim_hotel`, `dim_date` and the reservation-grain `fct_booking`; the existing marts retain lifecycle segmentation, hotel-key normalization, window functions and data-quality checks. It uses **48 synthetic reservations, 30 customers, and 6 hotels**; SQL is a public portfolio companion, not a claim about the original production workflow.
+The [SQL companion README](sql/README.md) explains the runnable Excel → raw → staging → star schema → KPI pipeline. The star layer contains `dim_customer`, `dim_hotel`, `dim_date` and the reservation-grain `fct_booking`; the existing marts retain lifecycle segmentation, hotel-key normalization, window functions and data-quality checks. The demo includes 30 customers and 6 hotels.
 
 After installing the dependencies above, run it from the repository root:
 
@@ -52,7 +53,7 @@ python sql/run_demo.py
 
 [![Python and SQL tests](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/actions/workflows/ci.yml)
 
-**13 SQL data-quality controls · 23 automated tests.** The synthetic fixture reconciles **48 reservations → 48 fact rows**, with **30 customers and 6 hotels**. The original nine controls and four star-schema relationship controls report zero issues; the test suite also checks that the committed SQL results match a fresh run.
+**13 SQL data-quality controls · 23 automated tests.** The original nine controls and four star-schema relationship controls report zero issues; the test suite also checks that the committed SQL results match a fresh run.
 
 | Test group | Tests | Coverage |
 |---|---:|---|
