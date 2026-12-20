@@ -81,4 +81,4 @@ These are deployment steps, not completed evidence in this repository.
 
 Power BI · Power Query · DAX · SQL/SQLite · dimensional modelling · KPI design · data-quality checks · Python test automation · Git/GitHub Actions
 
-The scope is intentionally junior: the project demonstrates an understandable and testable BI pipeline without claiming enterprise orchestration, Fabric, dbt, production database administration or cloud deployment.
+This junior project covers data preparation, modelling and validation. Enterprise orchestration, dbt, production database administration and cloud deployment are outside its scope.
